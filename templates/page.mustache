@@ -1,0 +1,101 @@
+{{!
+    @template local_courseactivities/page
+    Course activity cards page — reuses edwiser-card classes from local_resourcelibrary.
+}}
+
+<div class="local-courseactivities" id="local-courseactivities">
+
+    {{! Page header with title and activity count }}
+    <div class="courseactivities-header">
+        <h2 class="courseactivities-title">{{#str}}pageheading, local_courseactivities{{/str}}</h2>
+        <span class="courseactivities-count">{{activitycount}} {{#str}}pluginname, local_courseactivities{{/str}}</span>
+    </div>
+
+    {{! Filter bar }}
+    <div class="courseactivities-filters">
+        <form method="get" action="{{baseurl}}" class="courseactivities-filter-form">
+            <input type="hidden" name="id" value="{{courseid}}" />
+
+            <div class="courseactivities-filter-group">
+                <label for="section-filter" class="sr-only">{{#str}}allsections, local_courseactivities{{/str}}</label>
+                <select name="section" id="section-filter" class="custom-select" onchange="this.form.submit()">
+                    {{#sectionoptions}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/sectionoptions}}
+                </select>
+
+                <label for="modtype-filter" class="sr-only">{{#str}}alltypes, local_courseactivities{{/str}}</label>
+                <select name="modtype" id="modtype-filter" class="custom-select" onchange="this.form.submit()">
+                    {{#modtypeoptions}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/modtypeoptions}}
+                </select>
+            </div>
+        </form>
+    </div>
+
+    {{! Activity cards grid }}
+    {{#hasactivities}}
+    <div class="card-deck dashboard-card-deck edwiser-grid" data-region="card-deck" role="list">
+        {{#activities}}
+            <div class="card dashboard-card edwiser-card" role="listitem"
+                 data-region="activity-card"
+                 data-activity-id="{{id}}">
+
+                <div class="edwiser-card-img-container">
+                    <a href="{{viewurl}}" tabindex="-1">
+                        <div class="card-img dashboard-card-img activity-card-bg-{{id}}"
+                             style="{{#image}}background-image: url({{image}});{{/image}}">
+                            <div class="activitycards-section-overlay activitycards-color-{{sectioncolor}}"></div>
+                        </div>
+                    </a>
+
+                    {{! Module icon overlay }}
+                    <span class="activitycards-mod-icon">
+                        <img src="{{iconurl}}" alt="{{modtype}}" width="24" height="24" />
+                    </span>
+
+                    {{#sectionname}}
+                    <span class="edwiser-badge-bottom">{{sectionname}}</span>
+                    {{/sectionname}}
+                </div>
+
+                <div class="card-body edwiser-card-body">
+                    <a href="{{viewurl}}" class="edwiser-course-title">
+                        {{activityname}}
+                    </a>
+
+                    <div class="edwiser-course-info">
+                        {{#modulename}}
+                        <span class="edwiser-info-item">
+                            <span class="edw-icon edw-icon-Book"></span> {{modulename}}
+                        </span>
+                        {{/modulename}}
+                        {{#tags}}
+                        {{#.}}
+                        <span class="edwiser-info-item activity-tag-inline">
+                            <i class="fa fa-tag"></i> {{name}}
+                        </span>
+                        {{/.}}
+                        {{/tags}}
+                    </div>
+
+                    <div class="edwiser-course-footer">
+                        <a href="{{viewurl}}" class="btn btn-primary edwiser-btn-voir">
+                            {{#str}}viewactivity, local_courseactivities{{/str}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {{/activities}}
+    </div>
+    {{/hasactivities}}
+
+    {{^hasactivities}}
+    <div class="courseactivities-empty text-center p-5">
+        <i class="fa fa-inbox fa-3x text-muted mb-3 d-block"></i>
+        <p class="text-muted">{{#str}}noactivities, local_courseactivities{{/str}}</p>
+    </div>
+    {{/hasactivities}}
+
+</div>

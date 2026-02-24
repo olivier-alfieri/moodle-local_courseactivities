@@ -1,0 +1,136 @@
+/* ============================================
+   LOCAL COURSEACTIVITIES
+   Page layout + filters + section color overlays.
+   Card styles are inherited from local_resourcelibrary/styles.css.
+   ============================================ */
+
+/* Page header */
+.courseactivities-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.courseactivities-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #003F5A;
+    margin: 0;
+}
+
+.courseactivities-count {
+    font-size: 0.95rem;
+    color: #004F71;
+    font-weight: 600;
+}
+
+/* Filter bar */
+.courseactivities-filters {
+    margin-bottom: 24px;
+}
+
+.courseactivities-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.courseactivities-filter-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.courseactivities-filter-group .custom-select {
+    min-width: 180px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 8px 32px 8px 12px;
+    font-size: 0.9rem;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.2s ease;
+}
+
+.courseactivities-filter-group .custom-select:focus {
+    border-color: #004F71;
+    box-shadow: 0 0 0 2px rgba(0, 79, 113, 0.15);
+    outline: none;
+}
+
+/* Module icon overlay — top-right of image */
+.activitycards-mod-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 6px;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    line-height: 1;
+}
+
+.activitycards-mod-icon img {
+    display: block;
+}
+
+/* ============================================
+   SECTION COLOR OVERLAYS
+   Semi-transparent gradient overlay per section.
+   8 colors cycling on sectionnum % 8.
+   ============================================ */
+.activitycards-section-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.65;
+    border-radius: 8px 8px 0 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 8 distinct section colors — Bank of Canada design palette */
+.activitycards-color-0 { background: linear-gradient(135deg, #003F5A 0%, #277191 100%); }  /* Blue */
+.activitycards-color-1 { background: linear-gradient(135deg, #4B2965 0%, #74578A 100%); }  /* Violet */
+.activitycards-color-2 { background: linear-gradient(135deg, #651D32 0%, #844356 100%); }  /* Maroon */
+.activitycards-color-3 { background: linear-gradient(135deg, #277191 0%, #5799B5 100%); }  /* Blue Tint */
+.activitycards-color-4 { background: linear-gradient(135deg, #004F71 0%, #4B2965 100%); }  /* Blue → Violet */
+.activitycards-color-5 { background: linear-gradient(135deg, #651D32 0%, #4B2965 100%); }  /* Maroon → Violet */
+.activitycards-color-6 { background: linear-gradient(135deg, #74578A 0%, #277191 100%); }  /* Violet Tint → Blue Tint */
+.activitycards-color-7 { background: linear-gradient(135deg, #844356 0%, #5799B5 100%); }  /* Maroon Tint → Blue Tint */
+
+/* Ensure badges & icons stay above overlay */
+.local-courseactivities .edwiser-badge-bottom,
+.local-courseactivities .edwiser-badge-top,
+.local-courseactivities .activitycards-mod-icon {
+    z-index: 4;
+}
+
+/* Empty state */
+.courseactivities-empty {
+    padding: 60px 20px;
+}
+
+.courseactivities-empty .fa-inbox {
+    color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 575px) {
+    .courseactivities-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .courseactivities-filter-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .courseactivities-filter-group .custom-select {
+        min-width: 100%;
+    }
+}

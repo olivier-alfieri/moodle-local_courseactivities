@@ -30,7 +30,12 @@ function local_courseactivities_extend_navigation_course(navigation_node $naviga
     }
 
     $context = context_course::instance($courseid, IGNORE_MISSING);
-    if (!$context || !has_capability('local/courseactivities:view', $context)) {
+    if (!$context) {
+        return;
+    }
+
+    // Only show the tab for users who can edit the course (teachers, managers).
+    if (!has_capability('moodle/course:update', $context)) {
         return;
     }
 
@@ -46,47 +51,4 @@ function local_courseactivities_extend_navigation_course(navigation_node $naviga
     $navigation->add_node($node);
 }
 
-/**
- * Redirect students to the activity cards page when they access a course.
- *
- * Uses the before_http_headers callback to intercept course/view.php requests.
- * Only redirects users who have the student role (no editing capability).
- * Teachers, editing teachers, and managers see the normal course page.
- */
-function local_courseactivities_before_http_headers() {
-    global $PAGE, $FULLME;
-
-    // Only act on course/view.php pages.
-    if (strpos($FULLME ?? '', '/course/view.php') === false) {
-        return;
-    }
-
-    // Avoid redirect loops — don't redirect if already coming from our page.
-    if (!empty($_SERVER['HTTP_REFERER']) &&
-        strpos($_SERVER['HTTP_REFERER'], '/local/courseactivities/') !== false) {
-        return;
-    }
-
-    $courseid = $PAGE->course->id ?? 0;
-    if (empty($courseid) || $courseid == SITEID) {
-        return;
-    }
-
-    $context = context_course::instance($courseid, IGNORE_MISSING);
-    if (!$context) {
-        return;
-    }
-
-    // Only redirect users who CANNOT edit the course (i.e. students).
-    if (has_capability('moodle/course:update', $context)) {
-        return;
-    }
-
-    // Check they can view the activity cards page.
-    if (!has_capability('local/courseactivities:view', $context)) {
-        return;
-    }
-
-    $url = new moodle_url('/local/courseactivities/index.php', ['id' => $courseid]);
-    redirect($url);
-}
+// Student redirect removed — format_cards course format now handles card display directly.
